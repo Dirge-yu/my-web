@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>余瑾童 · 前端工程师</title>
+<style>
+  /* ===== Reset & Base ===== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0e14;
+    --surface: #12171f;
+    --surface-hover: #1a1f2b;
+    --border: #1e2733;
+    --text-primary: #e1e8ef;
+    --text-secondary: #8695a8;
+    --accent: #39bae6;
+    --accent-glow: rgba(57, 186, 230, 0.15);
+    --accent2: #a277ff;
+    --radius: 12px;
+    --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    line-height: 1.7;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ===== Grid Background ===== */
+  .bg-grid {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background-image:
+      linear-gradient(rgba(57, 186, 230, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(57, 186, 230, 0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  /* ===== Container ===== */
+  .container {
+    position: relative; z-index: 1;
+    max-width: 840px; margin: 0 auto; padding: 0 24px;
+  }
+
+  /* ===== Header / Hero ===== */
+  .hero {
+    padding: 80px 0 48px;
+    text-align: center;
+  }
+
+  .avatar {
+    width: 100px; height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 24px;
+    box-shadow: 0 0 40px var(--accent-glow);
+    border: 2px solid rgba(57, 186, 230, 0.3);
+  }
+
+  .hero h1 {
+    font-size: clamp(2rem, 5vw, 2.8rem);
+    font-weight: 700; letter-spacing: -0.5px;
+    background: linear-gradient(135deg, var(--text-primary) 30%, var(--accent));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero .subtitle {
+    margin-top: 8px;
+    font-size: 1.1rem; color: var(--text-secondary);
+    font-weight: 400;
+  }
+
+  .hero .tagline {
+    margin-top: 16px; font-size: 0.95rem; color: var(--text-secondary);
+  }
+
+  /* ===== Section ===== */
+  .section {
+    margin-bottom: 48px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 36px 40px;
+    transition: border-color var(--transition);
+  }
+  .section:hover { border-color: rgba(57, 186, 230, 0.25); }
+
+  .section-title {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 1.25rem; font-weight: 600;
+    margin-bottom: 24px; color: var(--text-primary);
+  }
+  .section-title .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--accent);
+    flex-shrink: 0;
+  }
+
+  /* ===== Intro Cards ===== */
+  .intro-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+  }
+
+  .intro-card {
+    background: var(--surface-hover);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    transition: transform var(--transition), border-color var(--transition);
+  }
+  .intro-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(57, 186, 230, 0.3);
+  }
+  .intro-card .label {
+    font-size: 0.8rem; text-transform: uppercase;
+    letter-spacing: 1px; color: var(--accent);
+    margin-bottom: 6px; font-weight: 500;
+  }
+  .intro-card .value { font-size: 0.95rem; color: var(--text-secondary); }
+
+  /* ===== Skill Tags ===== */
+  .skill-tags {
+    display: flex; flex-wrap: wrap; gap: 10px;
+  }
+  .skill-tag {
+    padding: 6px 16px;
+    font-size: 0.85rem; font-weight: 500;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: var(--surface-hover);
+    color: var(--text-secondary);
+    transition: all var(--transition);
+  }
+  .skill-tag:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(57, 186, 230, 0.08);
+  }
+  .skill-tag.highlight {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(57, 186, 230, 0.1);
+  }
+
+  /* ===== Bio Text ===== */
+  .bio { color: var(--text-secondary); font-size: 0.95rem; }
+  .bio p + p { margin-top: 14px; }
+
+  /* ===== QR Code Section ===== */
+  .contact-row {
+    display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-start;
+  }
+  .contact-info {
+    flex: 1; min-width: 240px;
+    display: flex; flex-direction: column; gap: 16px;
+  }
+  .contact-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 14px 18px;
+    background: var(--surface-hover);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    transition: border-color var(--transition);
+  }
+  .contact-item:hover { border-color: rgba(57, 186, 230, 0.3); }
+  .contact-item .icon {
+    width: 38px; height: 38px;
+    border-radius: 10px;
+    background: rgba(57, 186, 230, 0.1);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; flex-shrink: 0;
+  }
+  .contact-item .info-label { font-size: 0.78rem; color: var(--text-secondary); }
+  .contact-item .info-value { font-size: 0.93rem; color: var(--text-primary); font-weight: 500; }
+
+  .qr-wrapper {
+    flex-shrink: 0;
+    display: flex; flex-direction: column; align-items: center; gap: 12px;
+  }
+  .qr-card {
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 16px;
+    border: 1px solid var(--border);
+  }
+  .qr-card img {
+    display: block;
+    width: 160px; height: 160px;
+  }
+  .qr-label {
+    font-size: 0.82rem; color: var(--text-secondary); text-align: center;
+  }
+
+  /* ===== Footer ===== */
+  .footer {
+    text-align: center; padding: 32px 0 48px;
+    font-size: 0.82rem; color: var(--text-secondary);
+    opacity: 0.6;
+  }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 600px) {
+    .hero { padding: 48px 0 36px; }
+    .section { padding: 24px 20px; }
+    .intro-grid { grid-template-columns: 1fr; }
+    .contact-row { flex-direction: column-reverse; align-items: center; }
+  }
+
+  /* ===== Scrollbar ===== */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #3a4a5c; }
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+
+<div class="container">
+
+  <!-- ===== Hero ===== -->
+  <header class="hero">
+    <img class="avatar" src="QQ截图20240617162118.png" alt="余瑾童">
+    <h1>余瑾童</h1>
+    <p class="subtitle">前端工程师 · Frontend Developer</p>
+    <p class="tagline">
+      专注于打造简洁、高效、有温度的用户体验。<br>热爱代码，更热爱代码背后的可能性。
+    </p>
+  </header>
+
+  <!-- ===== 自我介绍 ===== -->
+  <section class="section">
+    <h2 class="section-title"><span class="dot"></span>关于我</h2>
+    <div class="intro-grid">
+      <div class="intro-card">
+        <div class="label">👤 角色</div>
+        <div class="value">高级前端开发工程师</div>
+      </div>
+      <div class="intro-card">
+        <div class="label">📍 坐标</div>
+        <div class="value">中国 · 远程友好</div>
+      </div>
+      <div class="intro-card">
+        <div class="label">⏳ 经验</div>
+        <div class="value">多年 Web 前端开发经验</div>
+      </div>
+      <div class="intro-card">
+        <div class="label">🎯 方向</div>
+        <div class="value">Web 应用 · 组件化 · 工程化</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Bio ===== -->
+  <section class="section">
+    <h2 class="section-title"><span class="dot"></span>自我介绍</h2>
+    <div class="bio">
+      <p>
+        我是一名专业的前端工程师，拥有丰富的 Web 应用开发经验。
+        擅长将复杂的设计稿转化为高质量、可维护的前端代码，注重用户体验的每一个细节。
+      </p>
+      <p>
+        在工作中，我习惯从用户视角出发，结合工程化思维，
+        在性能、可访问性与交付效率之间寻找最优解。
+        我相信好的代码不仅要实现功能，更要经得起时间的考验。
+      </p>
+      <p>
+        技术之外，我保持对新技术的好奇心，乐于分享和协作。
+        如果你正在寻找一位靠谱的前端伙伴，欢迎随时联系我 👋
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== 技术栈 ===== -->
+  <section class="section">
+    <h2 class="section-title"><span class="dot"></span>技术栈</h2>
+    <div class="skill-tags">
+      <span class="skill-tag highlight">JavaScript</span>
+      <span class="skill-tag highlight">TypeScript</span>
+      <span class="skill-tag highlight">HTML5</span>
+      <span class="skill-tag highlight">CSS3</span>
+      <span class="skill-tag">Vue.js</span>
+      <span class="skill-tag">React</span>
+      <span class="skill-tag">Node.js</span>
+      <span class="skill-tag">Vite</span>
+      <span class="skill-tag">Webpack</span>
+      <span class="skill-tag">Git</span>
+      <span class="skill-tag">Tailwind CSS</span>
+      <span class="skill-tag">ESLint / Prettier</span>
+    </div>
+  </section>
+
+  <!-- ===== 联系方式 + QR ===== -->
+  <section class="section">
+    <h2 class="section-title"><span class="dot"></span>联系我</h2>
+    <div class="contact-row">
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="icon">📧</div>
+          <div>
+            <div class="info-label">电子邮箱</div>
+            <div class="info-value" id="email-display"></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="icon">💬</div>
+          <div>
+            <div class="info-label">微信</div>
+            <div class="info-value">扫描右侧二维码添加</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="icon">🐙</div>
+          <div>
+            <div class="info-label">GitHub</div>
+            <div class="info-value">github.com/yujintong</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="qr-wrapper">
+        <div class="qr-card">
+          <img src="微信图片_20260607162922_22_10.jpg" alt="微信二维码" style="width:160px;height:160px;display:block;border-radius:8px;">
+        </div>
+        <span class="qr-label">微信扫码添加好友</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <p>© 2026 余瑾童 · 由心构建，为体验而生</p>
+  </footer>
+
+</div>
+<script>
+  // 邮箱防爬虫：由 JS 动态拼接渲染
+  (function () {
+    var u = '3066214746', d = 'qq.com';
+    var el = document.getElementById('email-display');
+    if (el) el.textContent = u + '@' + d;
+  })();
+</script>
+</body>
+</html>
